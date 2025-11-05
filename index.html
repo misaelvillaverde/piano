@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <link rel="stylesheet" href="style.css">
   <script src="https://kit.fontawesome.com/9d24749016.js" crossorigin="anonymous"></script>
-  <title></title>
+  <title>Piano</title>
 </head>
 <body>
   <div id="piano">
@@ -14,8 +14,22 @@
     <button id="left"><i class="fas fa-angle-left"></i></button>
     <button id="right"><i class="fas fa-angle-right"></i></button>
   </div>
+
+  <div class="theme-selector">
+    <label for="theme-select">Theme:</label>
+    <select id="theme-select" onchange="applyTheme(this.value)">
+      <option value="nord">Nord</option>
+      <option value="gruvboxDark">Gruvbox Dark</option>
+      <option value="gruvboxLight">Gruvbox Light</option>
+      <option value="rosePine">Rose Pine</option>
+      <option value="rosePineMoon">Rose Pine Moon</option>
+      <option value="rosePineDawn">Rose Pine Dawn</option>
+      <option value="duckbones">Duckbones</option>
+    </select>
+  </div>
 </body>
 <script src="https://unpkg.com/tone"></script>
+<script src="themes.js"></script>
 <script src="controls.js"></script>
 <script src="music.js"></script>
 </html>
