@@ -15,11 +15,30 @@ const sampler = new Tone.Sampler({
 
 const notes = {};
 
-// nord palette
-const colors1 = ["#B48EAD", "#81A1C1", "#EBCB8B", "#88C0D0"];
-const colors2 = ["#BF616A", "#D08770", "#5E81AC", "#A3BE8C"];
-const colors = colors1.concat(colors2);
-colors.push("#434C5E");
+// Get theme colors from CSS variables
+function getThemeColors() {
+  const root = document.documentElement;
+  const getColor = (varName) => getComputedStyle(root).getPropertyValue(varName).trim();
+
+  const colors1 = [
+    getColor('--anim-color-1-0'),
+    getColor('--anim-color-1-1'),
+    getColor('--anim-color-1-2'),
+    getColor('--anim-color-1-3')
+  ];
+
+  const colors2 = [
+    getColor('--anim-color-2-0'),
+    getColor('--anim-color-2-1'),
+    getColor('--anim-color-2-2'),
+    getColor('--anim-color-2-3')
+  ];
+
+  const keyWhite = getColor('--key-white');
+  const keyBlack = getColor('--key-black');
+
+  return { colors1, colors2, keyWhite, keyBlack };
+}
 
 piano.addEventListener("mousedown", (e) => {
   const key = document.getElementById(e.target.id);
@@ -27,6 +46,7 @@ piano.addEventListener("mousedown", (e) => {
   if (key) {
     const note = key.dataset.note;
     if (!notes[note]) {
+      const { colors1, colors2 } = getThemeColors();
       sampler.triggerAttack(note);
       notes[note] = true;
       key.classList.contains("key")
@@ -41,12 +61,13 @@ piano.addEventListener("mouseup", (e) => {
   if (key) {
     const note = key.dataset.note;
     if (notes[note]) {
+      const { keyWhite, keyBlack } = getThemeColors();
       sampler.triggerRelease(note);
       notes[note] = false;
     }
     key.classList.contains("key")
-      ? (key.style.background = "#D8DEE9")
-      : (key.style.background = "#434C5E");
+      ? (key.style.background = getThemeColors().keyWhite)
+      : (key.style.background = getThemeColors().keyBlack);
   }
 });
 
@@ -57,6 +78,7 @@ document.addEventListener("keydown", (e) => {
   if (key) {
     const note = key.dataset.note;
     if (!notes[note]) {
+      const { colors1, colors2 } = getThemeColors();
       sampler.triggerAttack(note, Tone.now(), 0.5);
       notes[note] = true;
       key.className == "key"
@@ -75,15 +97,17 @@ document.addEventListener("keyup", (e) => {
       notes[note] = false;
     }
     key.className == "key"
-      ? (key.style.background = "#D8DEE9")
-      : (key.style.background = "#434C5E");
+      ? (key.style.background = getThemeColors().keyWhite)
+      : (key.style.background = getThemeColors().keyBlack);
   }
 });
 
-// background changing stuff
+// background changing stuff (disabled by default)
 const changeBg = () => {
   window.setTimeout(() => {
-    const color = Math.floor(Math.random() * 9);
+    const { colors1, colors2 } = getThemeColors();
+    const colors = colors1.concat(colors2);
+    const color = Math.floor(Math.random() * colors.length);
     document.body.style.background = colors[color];
     changeBg();
   }, 2000);
