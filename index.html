@@ -7,6 +7,85 @@
   <title></title>
 </head>
 <body>
+  <!-- Audio Visualizer -->
+  <div class="visualizer-container">
+    <canvas id="visualizer"></canvas>
+  </div>
+
+  <!-- Control Panel -->
+  <div class="control-panel">
+    <!-- Effect Buttons -->
+    <div class="effects-section">
+      <h3>Effects</h3>
+      <div class="effect-buttons">
+        <button class="effect-btn active" data-effect="reverb">
+          <i class="fas fa-water"></i>
+          <span>Reverb</span>
+        </button>
+        <button class="effect-btn" data-effect="delay">
+          <i class="fas fa-clock"></i>
+          <span>Delay</span>
+        </button>
+        <button class="effect-btn" data-effect="chorus">
+          <i class="fas fa-wave-square"></i>
+          <span>Chorus</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Knobs Section -->
+    <div class="knobs-section">
+      <h3>Parameters</h3>
+      <div class="knobs-container">
+        <!-- Attack Knob -->
+        <div class="knob-wrapper">
+          <div class="knob" data-param="attack" data-min="0" data-max="2" data-value="0.01">
+            <div class="knob-indicator"></div>
+          </div>
+          <label>Attack</label>
+          <span class="knob-value">0.01s</span>
+        </div>
+
+        <!-- Release Knob -->
+        <div class="knob-wrapper">
+          <div class="knob" data-param="release" data-min="0.1" data-max="5" data-value="1">
+            <div class="knob-indicator"></div>
+          </div>
+          <label>Release</label>
+          <span class="knob-value">1.0s</span>
+        </div>
+
+        <!-- Filter Knob -->
+        <div class="knob-wrapper">
+          <div class="knob" data-param="filter" data-min="200" data-max="8000" data-value="3000">
+            <div class="knob-indicator"></div>
+          </div>
+          <label>Filter</label>
+          <span class="knob-value">3000Hz</span>
+        </div>
+
+        <!-- Reverb Knob -->
+        <div class="knob-wrapper">
+          <div class="knob" data-param="reverb" data-min="0" data-max="1" data-value="0.3">
+            <div class="knob-indicator"></div>
+          </div>
+          <label>Reverb</label>
+          <span class="knob-value">30%</span>
+        </div>
+
+        <!-- Volume Knob -->
+        <div class="knob-wrapper">
+          <div class="knob" data-param="volume" data-min="-20" data-max="10" data-value="0">
+            <div class="knob-indicator"></div>
+          </div>
+          <label>Volume</label>
+          <span class="knob-value">0dB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Piano Keyboard -->
   <div id="piano">
   </div>
 
@@ -18,4 +97,5 @@
 <script src="https://unpkg.com/tone"></script>
 <script src="controls.js"></script>
 <script src="music.js"></script>
+<script src="ui-controls.js"></script>
 </html>

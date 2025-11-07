@@ -1,7 +1,37 @@
-// Tone.Synth is a basic synthesizer with a single oscillator
-const synth = new Tone.PolySynth().toDestination();
-synth.volume.value = -6;
+// Create effects chain
+const reverb = new Tone.Reverb({
+  decay: 2.5,
+  wet: 0.3
+});
 
+const delay = new Tone.FeedbackDelay({
+  delayTime: "8n",
+  feedback: 0.3,
+  wet: 0
+});
+
+const chorus = new Tone.Chorus({
+  frequency: 1.5,
+  delayTime: 3.5,
+  depth: 0.7,
+  wet: 0
+}).start();
+
+const filter = new Tone.Filter({
+  type: "lowpass",
+  frequency: 3000,
+  rolloff: -12
+});
+
+const volume = new Tone.Volume(0);
+
+// Connect effects chain
+const effectsChain = [filter, chorus, delay, reverb, volume, Tone.Destination];
+
+// Tone.Synth is a basic synthesizer with a single oscillator
+const synth = new Tone.PolySynth().chain(...effectsChain);
+
+// Create sampler with better envelope settings
 const sampler = new Tone.Sampler({
   urls: {
     C4: "C4.mp3",
@@ -9,9 +39,21 @@ const sampler = new Tone.Sampler({
     "F#4": "Fs4.mp3",
     A4: "A4.mp3",
   },
+  attack: 0.01,
   release: 1,
   baseUrl: "https://tonejs.github.io/audio/salamander/",
-}).toDestination();
+}).chain(...effectsChain);
+
+// Global controls object for UI
+const audioControls = {
+  reverb: { node: reverb, enabled: true },
+  delay: { node: delay, enabled: false },
+  chorus: { node: chorus, enabled: false },
+  filter: { node: filter, enabled: true },
+  volume: { node: volume, enabled: true },
+  attack: 0.01,
+  release: 1
+};
 
 const notes = {};
 
